@@ -4,6 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org/)
+[![Python tests](https://github.com/DivaQueen-dev/Swarm-itl/actions/workflows/tests.yml/badge.svg)](https://github.com/DivaQueen-dev/Swarm-itl/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Built as a Soft Computing project to explore how a population of simple agents can solve continuous optimization problems without gradients.
@@ -23,7 +24,7 @@ Built as a Soft Computing project to explore how a population of simple agents c
 - Reproducible runs with random seeds and optional particle-position tracking
 - Five classic benchmark functions: Sphere, Rastrigin, Ackley, Rosenbrock and Griewank
 - Statistical comparison across seeds and an inertia-weight parameter study
-- A two-layer weight-matrix neural network trained without backpropagation
+- A 2–8–1 neural network trained without backpropagation
 - Five unit tests for convergence, fitness history, bounds, reproducibility and benchmark minima
 
 ## How it works
@@ -37,8 +38,9 @@ flowchart TD
     C --> D[Update inertia and velocity]
     D --> E[Move particles and enforce bounds]
     E --> F[Evaluate new positions]
-    F --> G{Iterations complete?}
-    G -- No --> C
+    F --> I[Update personal and global best]
+    I --> G{Iterations complete?}
+    G -- No --> D
     G -- Yes --> H[Return best position, fitness and history]
 ```
 
